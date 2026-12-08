@@ -7,9 +7,12 @@ export type DayProgress = { type: 'day-progress', day: number; part: DayPart; pr
 export type DayResult = { type: 'day-result', day: number; part: DayPart; output: string };
 
 import { d01p1, d01p2 } from '#lib/days/01.ts';
+import { d02p1, d02p2 } from './days/02';
+import type { Solver } from './types';
 
-const funcs: Record<number, ((input: string) => Generator<DayProgress, DayResult>)[]> = {
+const funcs: Record<number, Solver[]> = {
   1: [d01p1, d01p2],
+  2: [d02p1, d02p2],
 }
 
 ctx.onmessage = ({ data }: MessageEvent<DayJob>) => {
