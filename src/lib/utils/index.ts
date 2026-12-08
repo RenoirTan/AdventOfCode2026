@@ -35,3 +35,11 @@ export function spinSleep(ms: number) {
   const end = Date.now() + ms;
   while (Date.now() < end) { }
 }
+
+export function getGeneratorReturn<T, TReturn, TNext>(gen: Generator<T, TReturn, TNext>): TReturn {
+  let step = gen.next();
+  while (!step.done) {
+    step = gen.next();
+  }
+  return step.value;
+}

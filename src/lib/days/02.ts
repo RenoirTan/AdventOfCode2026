@@ -60,13 +60,11 @@ export function* d02p2(input: string): Generator<DayProgress, DayResult> {
   let previous = 6;
   let current = 6;
   while (current >= 1) {
-    let c = count[current];
     if (count[current] >= 1 && previous !== current) {
-      distance += 6 + current - previous;
+      distance += current - previous;
       previous = current;
-      c--; // avoid double counting when switching to new waypoint
     }
-    distance += c * 6;
+    distance += count[current] * 6;
     current -= 1;
   }
 
