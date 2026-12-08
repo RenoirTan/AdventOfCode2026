@@ -10,4 +10,6 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{@render children()}
+<div class="flex w-full flex-col items-center p-3 md:p-5">
+	{@render children()}
+</div>
