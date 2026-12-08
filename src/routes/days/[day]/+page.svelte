@@ -100,6 +100,7 @@
 		<div
 			class="inline-flex overflow-clip rounded-lg border border-slate-500 *:border-e *:border-slate-500 *:bg-slate-200 *:p-2 *:last:border-0 *:hover:bg-slate-300 *:dark:bg-slate-800 *:hover:dark:bg-slate-700"
 		>
+			<a href="../..">Home</a>
 			<button type="button" disabled={pending[1]} onclick={() => run(1)}> Part 1 </button>
 			<button type="button" disabled={pending[2]} onclick={() => run(2)}> Part 2 </button>
 			<button type="button" disabled={pending[1] || pending[2]} onclick={() => run('all')}>
