@@ -5,7 +5,7 @@
 	import { onMount } from 'svelte';
 	import ProgressBar from '#lib/ui/progress-bar.svelte';
 	import type { DayJob, DayProgress, DayResult } from '#lib/day-worker.ts';
-	import dayWorkerURL from '#lib/day-worker.js?url';
+	import DayWorker from '#lib/day-worker.ts?worker';
 
 	let { params } = $props();
 
@@ -22,7 +22,7 @@
 	});
 
 	function spawn(part: 1 | 2) {
-		const w = new Worker(dayWorkerURL, { type: 'module' });
+		const w = new DayWorker();
 
 		w.onmessage = (e: MessageEvent<DayProgress | DayResult>) => {
 			if (e.data.type === 'day-progress') {
