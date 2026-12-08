@@ -2,10 +2,71 @@
 </script>
 
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import ProgressBar from '#lib/ui/progress-bar.svelte';
+	import type { DayJob, DayProgress, DayResult } from '#lib/day-worker.ts';
+	import dayWorkerURL from '#lib/day-worker.js?url';
+
 	let { params } = $props();
 
 	let input: string = $state('');
-	let output: string = $state('');
+	let output: Record<1 | 2, string> = $state({ 1: '', 2: '' });
+	let progress: Record<1 | 2, number> = $state({ 1: 0, 2: 0 });
+	let pending = $state({ 1: false, 2: false });
+	let workers = new Map<1 | 2, Worker>();
+
+	$effect(() => {
+		input;
+		progress[1] = 0;
+		progress[2] = 0;
+	});
+
+	function spawn(part: 1 | 2) {
+		const w = new Worker(dayWorkerURL, { type: 'module' });
+
+		w.onmessage = (e: MessageEvent<DayProgress | DayResult>) => {
+			if (e.data.type === 'day-progress') {
+				progress[e.data.part] = e.data.progress ?? 0;
+				return;
+			}
+			if (e.data.type !== 'day-result') return;
+			output[e.data.part] = e.data.output;
+			progress[e.data.part] = 100;
+			pending[e.data.part] = false;
+			w.terminate();
+			workers.delete(e.data.part);
+		};
+
+		w.onerror = (e) => {
+			output[part] = `Error: ${e.message}`;
+			pending[part] = false;
+			w.terminate();
+			workers.delete(part);
+		};
+
+		workers.set(part, w);
+		return w;
+	}
+
+	function run(part: 1 | 2 | 'all') {
+		for (const p of part === 'all' ? ([1, 2] as const) : ([part] as const)) {
+			if (pending[p]) continue;
+			pending[p] = true;
+			progress[p] = 0;
+			spawn(p).postMessage({ type: 'day-job', day: +params.day, part: p, input } satisfies DayJob);
+		}
+	}
+
+	function cancel() {
+		for (const w of workers.values()) w.terminate();
+		workers.clear();
+		pending[1] = false;
+		pending[2] = false;
+		progress[1] = 0;
+		progress[2] = 0;
+	}
+
+	onMount(() => () => cancel());
 </script>
 
 <h1>Advent of Code 2026: Day {+params.day}</h1>
@@ -26,22 +87,42 @@
 				if (file) input = await file.text();
 			}}
 		/>
+		<div class="flex w-full flex-col gap-1">
+			<div class="flex w-full items-center gap-2">
+				<span class="shrink-0 text-sm">Part 1</span>
+				<ProgressBar progress={progress[1]} />
+			</div>
+			<div class="flex w-full items-center gap-2">
+				<span class="shrink-0 text-sm">Part 2</span>
+				<ProgressBar progress={progress[2]} />
+			</div>
+		</div>
 		<div
 			class="inline-flex overflow-clip rounded-lg border border-slate-500 *:border-e *:border-slate-500 *:bg-slate-200 *:p-2 *:last:border-0 *:hover:bg-slate-300 *:dark:bg-slate-800 *:hover:dark:bg-slate-700"
 		>
-			<button type="button">Part 1</button>
-			<button type="button">Part 2</button>
-			<button type="button">All</button>
+			<button type="button" disabled={pending[1]} onclick={() => run(1)}> Part 1 </button>
+			<button type="button" disabled={pending[2]} onclick={() => run(2)}> Part 2 </button>
+			<button type="button" disabled={pending[1] || pending[2]} onclick={() => run('all')}>
+				All
+			</button>
+			<button type="button" disabled={!pending[1] && !pending[2]} onclick={cancel}>Cancel</button>
 		</div>
 	</div>
 
 	<div class="flex w-full flex-col items-center gap-y-2">
-		<label for="output" class="w-full text-center">Output</label>
+		<label for="output-1" class="w-full text-center">Part 1</label>
 		<textarea
-			id="output"
+			id="output-1"
 			disabled
 			rows="10"
 			class="w-full bg-white sm:min-h-0 sm:flex-1 dark:bg-black"
-			bind:value={output}></textarea>
+			bind:value={output[1]}></textarea>
+		<label for="output-2" class="w-full text-center">Part 2</label>
+		<textarea
+			id="output-2"
+			disabled
+			rows="10"
+			class="w-full bg-white sm:min-h-0 sm:flex-1 dark:bg-black"
+			bind:value={output[2]}></textarea>
 	</div>
 </div>
