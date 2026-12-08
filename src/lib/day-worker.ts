@@ -6,9 +6,25 @@ export type DayJob = { type: 'day-job', day: number; part: DayPart; input: strin
 export type DayProgress = { type: 'day-progress', day: number; part: DayPart; progress?: number; status?: string };
 export type DayResult = { type: 'day-result', day: number; part: DayPart; output: string };
 
+import { d01p1, d01p2 } from '#lib/days/01.ts';
+
+const funcs: Record<number, ((input: string) => Generator<DayProgress, DayResult>)[]> = {
+  1: [d01p1, d01p2],
+}
+
 ctx.onmessage = ({ data }: MessageEvent<DayJob>) => {
-  // Replace with the real solution for the day/part.
-  ctx.postMessage(
-    { type: 'day-result', day: data.day, part: data.part, output: `${data.input.trim().split('\n').length} lines` } satisfies DayResult
-  );
+  const func = funcs[data.day]?.[data.part - 1];
+  if (!func) {
+    ctx.postMessage(
+      { type: 'day-result', day: data.day, part: data.part, output: `${data.input.trim().split('\n').length} lines` } satisfies DayResult
+    );
+    return;
+  }
+  const gen = func(data.input);
+  let step = gen.next();
+  while (!step.done) {
+    ctx.postMessage(step.value);
+    step = gen.next();
+  }
+  ctx.postMessage(step.value);
 };
