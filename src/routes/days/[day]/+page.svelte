@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	const WRAP_DAYS = [3];
 </script>
 
 <script lang="ts">
@@ -76,7 +77,11 @@
 		<label for="input" class="w-full text-left">Enter input here:</label>
 		<textarea
 			id="input"
-			class="w-full bg-white sm:min-h-0 sm:flex-1 dark:bg-black"
+			class="w-full overflow-scroll bg-white sm:min-h-0 sm:flex-1 dark:bg-black {WRAP_DAYS.includes(
+				+params.day
+			)
+				? 'wrap-normal whitespace-pre'
+				: ''}"
 			rows="10"
 			bind:value={input}></textarea>
 		<input
