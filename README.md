@@ -1,3 +1,7 @@
+# AdventOfCode2026
+
+[Hosted here](https://aoc26.renoirtan.com)
+
 # sv
 
 Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).

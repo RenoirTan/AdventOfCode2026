@@ -19,6 +19,9 @@
 		"test:unit": "vitest",
 		"test": "vitest --run"
 	},
+	"dependencies": {
+		"serve": "^14.2.8"
+	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@mdsvex/plugin-anchors": "^0.1.0",
