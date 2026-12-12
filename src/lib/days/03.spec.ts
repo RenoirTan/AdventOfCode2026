@@ -26,7 +26,7 @@ const P2: Record<string, number> = {
   '#######\n#######\n#######\n#######\n#######\n#######\n#######': 196
 };
 
-describe('day 2', () => {
+describe('day 3', () => {
   it('part 1', () => {
     for (const [key, value] of Object.entries(P1)) {
       expect(getGeneratorReturn(d03p1(key)).output).toBe(String(value));
