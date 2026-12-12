@@ -4,14 +4,14 @@ export function toLines(
     trim?: boolean;
     ignoreEdgeEmptyLines?: boolean;
     ignoreEmptyLines?: boolean;
-  },
+  }
 ): string[] {
   let output = input.split('\n');
   if (opts?.trim) {
-    output = output.map(s => s.trim());
+    output = output.map((s) => s.trim());
   }
   if (opts?.ignoreEmptyLines) {
-    output = output.filter(s => !!s);
+    output = output.filter((s) => !!s);
   }
   if (opts?.ignoreEdgeEmptyLines) {
     let s = 0;
@@ -28,12 +28,12 @@ export function toLines(
 }
 
 export function isBreakpoint(current: number, total: number, breaks: number = 100) {
-  return (current - Math.floor(current / total * breaks) / breaks * total) < 1;
+  return current - (Math.floor((current / total) * breaks) / breaks) * total < 1;
 }
 
 export function spinSleep(ms: number) {
   const end = Date.now() + ms;
-  while (Date.now() < end) { }
+  while (Date.now() < end) {}
 }
 
 export function getGeneratorReturn<T, TReturn, TNext>(gen: Generator<T, TReturn, TNext>): TReturn {

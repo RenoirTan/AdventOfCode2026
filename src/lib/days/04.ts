@@ -1,6 +1,5 @@
-import type { DayProgress, DayResult } from "#lib/day-worker.ts";
-import { isBreakpoint, toLines } from "../utils";
-
+import type { DayProgress, DayResult } from '#lib/day-worker.ts';
+import { isBreakpoint, toLines } from '../utils';
 
 function matchesInstruction(instruction: string, code: string): boolean {
   for (let i = 0; i < instruction.length && i < code.length; i++) {
@@ -26,7 +25,6 @@ function fillInstruction(instruction: string, code: string): string | null {
   }
   return instruction;
 }
-
 
 function attemptWithLength(barcode: string, length: number): boolean {
   let instruction: string = barcode.substring(0, length);
@@ -56,7 +54,6 @@ export function measureShortestInstruction(barcode: string): number {
   return barcode.length;
 }
 
-
 export function* d04p1(input: string): Generator<DayProgress, DayResult> {
   const barcodes = toLines(input, { trim: true, ignoreEmptyLines: true });
   let total = 0;
@@ -67,7 +64,7 @@ export function* d04p1(input: string): Generator<DayProgress, DayResult> {
         type: 'day-progress',
         day: 4,
         part: 1,
-        progress: i / barcodes.length * 100,
+        progress: (i / barcodes.length) * 100
       };
     }
   }
@@ -76,8 +73,8 @@ export function* d04p1(input: string): Generator<DayProgress, DayResult> {
     type: 'day-result',
     day: 4,
     part: 1,
-    output: `${total}`,
-  }
+    output: `${total}`
+  };
 }
 
 // can be improved with binary search but oh well
@@ -90,7 +87,7 @@ export function* d04p2(input: string): Generator<DayProgress, DayResult> {
         type: 'day-progress',
         day: 4,
         part: 2,
-        progress: length / barcode.length * 100,
+        progress: (length / barcode.length) * 100
       };
     }
     if (attemptWithLength(barcode, length)) {
@@ -98,7 +95,7 @@ export function* d04p2(input: string): Generator<DayProgress, DayResult> {
         type: 'day-result',
         day: 4,
         part: 2,
-        output: `${length}`,
+        output: `${length}`
       };
     }
   }
@@ -107,6 +104,6 @@ export function* d04p2(input: string): Generator<DayProgress, DayResult> {
     type: 'day-result',
     day: 4,
     part: 2,
-    output: `${barcode.length}`,
+    output: `${barcode.length}`
   };
 }

@@ -1,5 +1,5 @@
-import type { DayProgress, DayResult } from "#lib/day-worker.ts";
-import { isBreakpoint, toLines } from "../utils";
+import type { DayProgress, DayResult } from '#lib/day-worker.ts';
+import { isBreakpoint, toLines } from '../utils';
 
 /**
  * An exercise in P&C
@@ -19,15 +19,16 @@ function getMaxSquares(h: number, w: number): number {
 }
 
 /**
- * 
+ *
  * @param map Array of strings representing a map of trees. '#' for tree and '.' for empty space.
  * @returns An array of arrays representing the location of trees in each row.
  */
 function getTreeLocations(map: string[]): number[][] {
-  return map.map(
-    (row) => row.split('')
-      .map((c, x) => c === '#' ? x : -1)
-      .filter(x => x !== -1)
+  return map.map((row) =>
+    row
+      .split('')
+      .map((c, x) => (c === '#' ? x : -1))
+      .filter((x) => x !== -1)
   );
 }
 
@@ -49,7 +50,7 @@ export function* d03p1(input: string): Generator<DayProgress, DayResult> {
           type: 'day-progress',
           day: 3,
           part: 1,
-          progress: index / cells * 100,
+          progress: (index / cells) * 100
         };
       }
       for (const nx of row.slice(i + 1)) {
@@ -66,7 +67,7 @@ export function* d03p1(input: string): Generator<DayProgress, DayResult> {
     type: 'day-result',
     day: 3,
     part: 1,
-    output: `${total}`,
+    output: `${total}`
   };
 }
 
@@ -88,7 +89,7 @@ export function* d03p2(input: string): Generator<DayProgress, DayResult> {
           type: 'day-progress',
           day: 3,
           part: 2,
-          progress: index / cells * 100,
+          progress: (index / cells) * 100
         };
       }
       // last row cannot have candidate corner
@@ -96,16 +97,13 @@ export function* d03p2(input: string): Generator<DayProgress, DayResult> {
         const lx = h - ny; // length of the row of the triangle
         // x < nx and not x <= nx because the latter condition
         // will double count "straight" squares
-        const triangleRow = locations[ny].filter(nx => x < nx && nx < x + lx);
+        const triangleRow = locations[ny].filter((nx) => x < nx && nx < x + lx);
         for (const nx of triangleRow) {
           // console.log(`(${x}, ${y}) - (${nx}, ${ny})`);
           if (x === nx && y === ny) continue;
           const dy = ny - y;
           const dx = nx - x;
-          if (
-            locations[ny + dx].includes(nx - dy)
-            && locations[y + dx].includes(x - dy)
-          ) {
+          if (locations[ny + dx].includes(nx - dy) && locations[y + dx].includes(x - dy)) {
             total++;
           }
         }
@@ -117,6 +115,6 @@ export function* d03p2(input: string): Generator<DayProgress, DayResult> {
     type: 'day-result',
     day: 3,
     part: 2,
-    output: `${total}`,
+    output: `${total}`
   };
 }

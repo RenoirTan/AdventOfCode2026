@@ -2,9 +2,15 @@
 const ctx = self as unknown as DedicatedWorkerGlobalScope;
 
 export type DayPart = 1 | 2;
-export type DayJob = { type: 'day-job', day: number; part: DayPart; input: string };
-export type DayProgress = { type: 'day-progress', day: number; part: DayPart; progress?: number; status?: string };
-export type DayResult = { type: 'day-result', day: number; part: DayPart; output: string };
+export type DayJob = { type: 'day-job'; day: number; part: DayPart; input: string };
+export type DayProgress = {
+  type: 'day-progress';
+  day: number;
+  part: DayPart;
+  progress?: number;
+  status?: string;
+};
+export type DayResult = { type: 'day-result'; day: number; part: DayPart; output: string };
 
 import { d01p1, d01p2 } from '#lib/days/01.ts';
 import { d02p1, d02p2 } from './days/02';
@@ -18,15 +24,18 @@ const funcs: Record<number, Solver[]> = {
   2: [d02p1, d02p2],
   3: [d03p1, d03p2],
   4: [d04p1, d04p2],
-  5: [d05p1, d05p2],
-}
+  5: [d05p1, d05p2]
+};
 
 ctx.onmessage = ({ data }: MessageEvent<DayJob>) => {
   const func = funcs[data.day]?.[data.part - 1];
   if (!func) {
-    ctx.postMessage(
-      { type: 'day-result', day: data.day, part: data.part, output: `${data.input.trim().split('\n').length} lines` } satisfies DayResult
-    );
+    ctx.postMessage({
+      type: 'day-result',
+      day: data.day,
+      part: data.part,
+      output: `${data.input.trim().split('\n').length} lines`
+    } satisfies DayResult);
     return;
   }
   const gen = func(data.input);

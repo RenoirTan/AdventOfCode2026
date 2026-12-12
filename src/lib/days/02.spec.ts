@@ -5,14 +5,14 @@ import { d02p1, d02p2 } from './02';
 const P1 = {
   roygbv: '11',
   vbgyor: '30',
-  vvvvvv: '35',
+  vvvvvv: '35'
 };
 
 const P2 = {
   rybryb: '32',
   vrvbvg: '33',
   groovyyoyo: '55',
-  roygbvroygbvroygbv: '103',
+  roygbvroygbvroygbv: '103'
 };
 
 describe('day 2', () => {
@@ -27,5 +27,3 @@ describe('day 2', () => {
     }
   });
 });
-
-

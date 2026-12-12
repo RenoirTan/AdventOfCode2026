@@ -34,4 +34,3 @@ describe('day 1', () => {
     expect(getGeneratorReturn(d01p2(EXAMPLE)).output).toBe('193050');
   });
 });
-

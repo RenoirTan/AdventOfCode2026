@@ -1,5 +1,5 @@
-import type { DayProgress, DayResult } from "#lib/day-worker.ts";
-import { isBreakpoint, toLines } from "../utils";
+import type { DayProgress, DayResult } from '#lib/day-worker.ts';
+import { isBreakpoint, toLines } from '../utils';
 
 class Button {
   public press(val: number): number {
@@ -12,7 +12,7 @@ class Button {
 
   public safePress(val: number): number {
     const result = this.press(val);
-    return (result.toString().length > 4) ? val : result;
+    return result.toString().length > 4 ? val : result;
   }
 }
 
@@ -66,8 +66,7 @@ class ReplaceButton extends Button {
   }
 
   public press(val: number): number {
-    return +val.toString(10)
-      .replaceAll(this.original.toString(), this.replaced.toString());
+    return +val.toString(10).replaceAll(this.original.toString(), this.replaced.toString());
   }
 
   toString(): string {
@@ -96,9 +95,10 @@ class BackspaceButton extends Button {
 }
 
 function parseButtons(input: string): Button[] {
-  const processed = input.split(' ')
-    .map(s => s.trim())
-    .filter(s => /^\[.*\]$/.test(s));
+  const processed = input
+    .split(' ')
+    .map((s) => s.trim())
+    .filter((s) => /^\[.*\]$/.test(s));
   const array: Button[] = [];
   for (const s of processed) {
     if (/^\[\d+\]$/.test(s)) {
@@ -153,8 +153,8 @@ export function* d05p1(input: string): Generator<DayProgress, DayResult> {
     type: 'day-result',
     day: 5,
     part: 1,
-    output: `${total}`,
-  }
+    output: `${total}`
+  };
 }
 
 export function* d05p2(input: string): Generator<DayProgress, DayResult> {
@@ -173,6 +173,6 @@ export function* d05p2(input: string): Generator<DayProgress, DayResult> {
     type: 'day-result',
     day: 5,
     part: 2,
-    output: `${total}`,
-  }
+    output: `${total}`
+  };
 }
