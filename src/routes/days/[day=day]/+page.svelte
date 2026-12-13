@@ -1,5 +1,8 @@
 <script lang="ts" module>
   const WRAP_DAYS = [3];
+  const INPUT_NOTES: Record<number, string> = {
+    6: 'for part 2: set custom anchors and targets using the syntax @<id0>:<x0,y0>;<id1>:<x1,y1>;...#<target>\n\nfor testing: @1:11,20;2:10,22;3:12,20#7\nfor actual: @1:47,30;2:29,59;3:56,35#2026'
+  };
 </script>
 
 <script lang="ts">
@@ -74,7 +77,19 @@
 
 <div class="grid w-full grid-cols-1 gap-5 sm:min-h-0 sm:flex-1 sm:auto-rows-fr sm:grid-cols-2">
   <div class="flex w-full flex-col items-center gap-y-2">
-    <label for="input" class="w-full text-left">Enter input here:</label>
+    <div class="flex w-full items-center gap-2">
+      <label for="input" class="w-full text-left">Enter input here:</label>
+      {#if INPUT_NOTES[+params.day]}
+        <button
+          type="button"
+          class="font-bold text-red-600 dark:text-red-400"
+          aria-label="Input note for day {+params.day}"
+          onclick={() => alert(INPUT_NOTES[+params.day])}
+        >
+          (i)
+        </button>
+      {/if}
+    </div>
     <textarea
       id="input"
       class="w-full overflow-scroll bg-white sm:min-h-0 sm:flex-1 dark:bg-black {WRAP_DAYS.includes(
