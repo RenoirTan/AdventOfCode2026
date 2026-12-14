@@ -16,46 +16,20 @@ function triangular(x: number): number {
   return (x * (x + 1)) / 2;
 }
 
+function findCharacter(seed: string, index: number): string {
+  if (1 <= index && index <= seed.length) {
+    return seed[index - 1];
+  }
+  const genIndex = index - seed.length;
+  const rep = Math.ceil(invTriangular(genIndex));
+  const nextIndex = rep + triangular(rep) - genIndex;
+  return findCharacter(seed, nextIndex);
+}
+
 function findPassword(params: PasswordParams): string {
-  // console.log(params);
-  // range of working characters
-  const wLower = params.start;
-  const wUpper = wLower + params.length - 1;
-
-  if (wUpper <= params.seed.length) {
-    return params.seed.slice(wLower - 1, wUpper);
-  }
-
-  // range of required generated characters
-  const gLower = Math.max(1, wLower - params.seed.length);
-  const gUpper = wUpper - params.seed.length;
-
-  const nLower = Math.ceil(invTriangular(gLower));
-  const nUpper = Math.ceil(invTriangular(gUpper));
-
-  const nextParams = {
-    seed: params.seed,
-    start: nLower,
-    length: 2 * nUpper - nLower
-  } satisfies PasswordParams;
-
-  const snippet = findPassword(nextParams);
-  let working = '';
-  for (let i = 0; i <= nUpper - nLower; i++) {
-    working += snippet
-      .slice(i, 2 * i + nLower)
-      .split('')
-      .toReversed()
-      .join('');
-  }
-
-  // console.log({ snippet, working, wLower, bLower, nLower, nUpper });
-  if (wLower <= params.seed.length) {
-    return (params.seed + working).slice(wLower - 1, wUpper);
-  }
-  // lowest index of the working
-  const bLower = triangular(nLower) - nLower + params.seed.length + 1;
-  return working.slice(wLower - bLower, wLower - bLower + params.length);
+  return Array.from({ length: params.length })
+    .map((_, i) => findCharacter(params.seed, i + params.start))
+    .join('');
 }
 
 function parseParams(lines: string[]): PasswordParams {
