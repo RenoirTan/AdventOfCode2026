@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  const WRAP_DAYS = [3];
+  const WRAP_DAYS = [3, 9];
   const INPUT_NOTES: Record<number, string> = {
     6: 'for part 2: set custom anchors and targets using the syntax @<id0>:<x0,y0>;<id1>:<x1,y1>;...#<target>\n\nfor testing: @1:11,20;2:10,22;3:12,20#7\nfor actual: @1:47,30;2:29,59;3:56,35#2026'
   };
@@ -136,14 +136,18 @@
       id="output-1"
       disabled
       rows="10"
-      class="w-full bg-white sm:min-h-0 sm:flex-1 dark:bg-black"
+      class="w-full bg-white sm:min-h-0 sm:flex-1 dark:bg-black {WRAP_DAYS.includes(+params.day)
+        ? 'wrap-normal whitespace-pre'
+        : ''}"
       bind:value={output[1]}></textarea>
     <label for="output-2" class="w-full text-center">Part 2</label>
     <textarea
       id="output-2"
       disabled
       rows="10"
-      class="w-full bg-white sm:min-h-0 sm:flex-1 dark:bg-black"
+      class="w-full bg-white sm:min-h-0 sm:flex-1 dark:bg-black {WRAP_DAYS.includes(+params.day)
+        ? 'wrap-normal whitespace-pre'
+        : ''}"
       bind:value={output[2]}></textarea>
   </div>
 </div>

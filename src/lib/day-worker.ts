@@ -20,6 +20,7 @@ import { d05p1, d05p2 } from './days/05';
 import { d06p1, d06p2 } from './days/06';
 import { d07p1, d07p2 } from './days/07';
 import { d08p1, d08p2 } from './days/08';
+import { d09p1, d09p2 } from './days/09';
 import type { Solver } from './types';
 
 const funcs: Record<number, Solver[]> = {
@@ -30,7 +31,8 @@ const funcs: Record<number, Solver[]> = {
   5: [d05p1, d05p2],
   6: [d06p1, d06p2],
   7: [d07p1, d07p2],
-  8: [d08p1, d08p2]
+  8: [d08p1, d08p2],
+  9: [d09p1, d09p2]
 };
 
 ctx.onmessage = ({ data }: MessageEvent<DayJob>) => {
