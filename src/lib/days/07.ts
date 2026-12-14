@@ -140,12 +140,17 @@ function solve(statements: Statement[], target: string): Coordinates {
     })
   );
   const B = new Matrix(equations.map(({ rhs: { x, y } }) => [x, y]));
-  // For day 7, the number of equations < number of variables,
-  // so there will be some non-pivot columns if we try to solve AX = B directly.
-  // ml-matrix complains of Error: LU matrix is singular
-  // Instead, solve for AA^TY = B where X = A^TY and AA^T is (hopefully) full-rank square matrix
-  const Y = solveSystem(A.mmul(A.transpose()), B);
-  const X = A.transposeMultiply(Y);
+  let X: Matrix;
+  if (A.rows < A.columns) {
+    // For day 7, the number of equations < number of variables,
+    // so ml-matrix complains of Error: LU matrix is singular
+    // Instead, solve for AA^TY = B where X = A^TY and AA^T is (hopefully) full-rank square matrix
+    const Y = solveSystem(A.mmul(A.transpose()), B);
+    X = A.transposeMultiply(Y);
+  } else {
+    // can just solve normally
+    X = solveSystem(A, B);
+  }
   const [x, y] = X.to2DArray()[index];
   return { x: Math.round(x), y: Math.round(y) };
 }
