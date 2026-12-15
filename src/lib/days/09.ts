@@ -87,7 +87,7 @@ function passBoard(board: string[]): boolean {
 }
 
 function fixBoard(board: string[]): string[] {
-  while (passBoard(board)) {}
+  while (passBoard(board)) { }
   return board;
 }
 
@@ -115,36 +115,42 @@ function calculateTime(board: string[]): number {
   return total;
 }
 
-function getCellConstraint({ o }: Neighbors): Set<string> {
-  switch (o) {
-    case 0:
-      return new Set(['|', '-', 'F', '7', 'L', 'J']);
-    case 1:
-      return new Set(['-', 'L', 'J']);
-    case 2:
-      return new Set(['|', 'F', 'L']);
-    case 3:
-      return new Set(['L']);
-    case 4:
-      return new Set(['|', '7', 'J']);
-    case 5:
-      return new Set(['J']);
-    case 6:
-      return new Set(['|']);
-    case 8:
-      return new Set(['-', 'F', '7']);
-    case 9:
-      return new Set(['-']);
-    case 10:
-      return new Set(['F']);
-    case 12:
-      return new Set(['7']);
-    default:
-      return new Set();
+const _ALLOWED: string[][][] = (() => {
+  const arr = [] as string[][][];
+  for (let o = 0; o < 16; o++) {
+    const oRow = [] as string[][];
+    for (let v = 0; v < 16; v++) {
+      const s = [] as string[];
+      if (!(o & 0b1001) && !(v & 0b0110)) {
+        s.push('|');
+      }
+      if (!(o & 0b0110) && !(v & 0b1001)) {
+        s.push('-');
+      }
+      if (!(o & 0b0101) && !(v & 0b1010)) {
+        s.push('F');
+      }
+      if (!(o & 0b0011) && !(v & 0b1100)) {
+        s.push('7');
+      }
+      if (!(o & 0b1100) && !(v & 0b0011)) {
+        s.push('L');
+      }
+      if (!(o & 0b1010) && !(v & 0b0101)) {
+        s.push('J');
+      }
+      oRow.push(s);
+    }
+    arr.push(oRow);
   }
+  return arr;
+})();
+
+function getCellPossibilities({ o, v }: Neighbors): Set<string> {
+  return new Set(_ALLOWED[o][v]);
 }
 
-function getConstraints(board: string[]): (Set<string> | null)[][] {
+function getPossibilities(board: string[]): (Set<string> | null)[][] {
   const height = board.length;
   const width = board[0].length;
   const constraints = [] as (Set<string> | null)[][];
@@ -156,7 +162,7 @@ function getConstraints(board: string[]): (Set<string> | null)[][] {
         continue;
       }
       const neighbors = getNeighborsOf(board, { x, y });
-      row.push(getCellConstraint(neighbors));
+      row.push(getCellPossibilities(neighbors));
     }
     constraints.push(row);
   }
@@ -193,11 +199,11 @@ export function* d09p1(input: string): Generator<DayProgress, DayResult> {
 export function* d09p2(input: string): Generator<DayProgress, DayResult> {
   const board = toLines(input, { trim: true, ignoreEmptyLines: true });
   fixBoard(board);
-  // const constraints = getConstraints(board);
+  const constraints = getPossibilities(board);
   return {
     type: 'day-result',
     day: 9,
     part: 2,
-    output: `?`
+    output: `${calculatePossibilities(constraints)}`
   };
 }
