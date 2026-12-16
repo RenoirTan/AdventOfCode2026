@@ -17,7 +17,7 @@
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write .",
     "test:unit": "vitest",
-    "test": "vitest --run"
+    "test": "vitest run"
   },
   "dependencies": {
     "ml-matrix": "^6.15.1",
